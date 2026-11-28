@@ -22,6 +22,7 @@ Challenges I've solved, with a link to each writeup.
 | 16 | Deprecated Interface | ⭐⭐ | Security Misconfiguration | 2026-11-28 | [link](★★/16-deprecated-interface.md) |
 | 17 | View Basket | ⭐⭐ | Broken Access Control | 2026-11-28 | [link](★★/17-view-basket.md) |
 | 18 | Exposed Credentials | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/18-exposed-credentials.md) |
+| 19 | Password Strength | ⭐⭐ | Broken Authentication | 2026-11-29 | [link](★★/19-password-strength.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](★/01-score-board.md) |
