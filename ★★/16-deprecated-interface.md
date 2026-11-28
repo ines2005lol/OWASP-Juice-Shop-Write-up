@@ -8,13 +8,46 @@
 
 Use a deprecated B2B interface that was not properly shut down.
 
+## What is a B2B interface?
+
+**B2B** stands for **business-to-business**. It's the part of a system that other
+*companies* talk to, rather than ordinary shoppers. A normal customer uses the
+website by clicking around (that's **B2C**, business-to-consumer). A business
+partner, like a supplier or a bulk buyer, doesn't click: their software talks to
+your software directly, usually by sending **data files** (orders, invoices,
+stock lists) in machine-readable formats like **XML** or **YAML**.
+
+So a B2B interface is typically an endpoint that **accepts uploaded data files**
+and processes them automatically. That's exactly what we find hiding behind the
+complaint form here.
+
 ## Background
 
 The **Complaint** page (in the "Contact" section, available to logged-in users)
-lets you attach a file to a complaint. That file upload is a leftover of an old
-business-to-business (B2B) interface that used to accept data files like **XML**
-and **YAML**. Those formats were supposed to be retired, but the upload still
-accepts them. The challenge is to upload one of these deprecated file types.
+lets you attach a file to a complaint. On the surface it's a simple customer
+feature, but the file-upload endpoint behind it (`/file-upload`) is a leftover of
+an old B2B interface that used to ingest **XML** and **YAML** data files from
+business partners. That interface was supposed to be retired, but the upload
+still accepts those formats. The challenge is to upload one of these deprecated
+file types.
+
+## Why the complaint page caught my attention
+
+The complaint page is the **only place in the whole shop where a customer can
+upload a file**. A file upload is always worth a close look in security testing,
+because it's where the client hands the server something to parse, which is a
+classic source of bugs.
+
+Two things stood out when I read the upload code:
+
+- The visible form only talks about a **PDF** (for your invoice/complaint), yet
+  the `allowedMimeType` list in the code accepts a whole range of **XML and YAML**
+  types that the UI never mentions. A gap between what the interface *shows* and
+  what it *allows* is a strong hint of leftover functionality.
+- XML and YAML are **data-exchange formats**, not the kind of thing a shopper
+  attaches to a complaint. Seeing them whitelisted on a customer form is exactly
+  the fingerprint of an old **B2B** interface that was bolted onto this page and
+  never cleaned up.
 
 ## What I did
 
