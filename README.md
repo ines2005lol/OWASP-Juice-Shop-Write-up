@@ -45,7 +45,8 @@ See [SETUP.md](SETUP.md) for how to run Juice Shop locally.
 ├── _TEMPLATE.md     # Template to copy for each new writeup
 ├── screenshots/     # Screenshots used in the writeups
 ├── ★/              # ⭐ challenge writeups
-└── ★★/             # ⭐⭐ challenge writeups
+├── ★★/             # ⭐⭐ challenge writeups
+└── ★★★/            # ⭐⭐⭐ challenge writeups
 ```
 
 ## Progress
