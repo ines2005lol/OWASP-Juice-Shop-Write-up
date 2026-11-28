@@ -83,4 +83,4 @@ Start with just the browser, add the others when a challenge needs them.
 
 1. Explore the shop like a normal user: register, browse, add to basket.
 2. Find the hidden **Score Board** (finding it is the first challenge!).
-3. Pick a ⭐ challenge, copy `writeups/_TEMPLATE.md`, and start taking notes.
+3. Pick a ⭐ challenge, copy `_TEMPLATE.md`, and start taking notes.
