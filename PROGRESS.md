@@ -20,6 +20,7 @@ Challenges I've solved, with a link to each writeup.
 | 14 | Login Admin | ⭐⭐ | Injection | 2026-11-28 | [link](★★/14-login-admin.md) |
 | 15 | Admin Section | ⭐⭐ | Broken Access Control | 2026-11-28 | [link](★★/15-admin-section.md) |
 | 16 | Deprecated Interface | ⭐⭐ | Security Misconfiguration | 2026-11-28 | [link](★★/16-deprecated-interface.md) |
+| 17 | View Basket | ⭐⭐ | Broken Access Control | 2026-11-28 | [link](★★/17-view-basket.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](★/01-score-board.md) |
