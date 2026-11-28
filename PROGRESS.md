@@ -18,6 +18,7 @@ Challenges I've solved, with a link to each writeup.
 | 12 | Repetitive Registration | ⭐ | Improper Input Validation | 2026-11-26 | [link](writeups/12-repetitive-registration.md) |
 | 13 | Zero Stars | ⭐ | Improper Input Validation | 2026-11-26 | [link](writeups/13-zero-stars.md) |
 | 14 | Login Admin | ⭐⭐ | Injection | 2026-11-28 | [link](writeups/14-login-admin.md) |
+| 15 | Admin Section | ⭐⭐ | Broken Access Control | 2026-11-28 | [link](writeups/15-admin-section.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](writeups/01-score-board.md) |
