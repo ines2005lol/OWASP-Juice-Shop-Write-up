@@ -24,6 +24,7 @@ Challenges I've solved, with a link to each writeup.
 | 18 | Exposed Credentials | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/18-exposed-credentials.md) |
 | 19 | Password Strength | ⭐⭐ | Broken Authentication | 2026-11-29 | [link](★★/19-password-strength.md) |
 | 20 | Empty User Registration | ⭐⭐ | Improper Input Validation | 2026-11-29 | [link](★★/20-empty-user-registration.md) |
+| 21 | Five-Star Feedback | ⭐ | Broken Access Control | 2026-11-29 | [link](★/21-five-star-feedback.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](★/01-score-board.md) |
