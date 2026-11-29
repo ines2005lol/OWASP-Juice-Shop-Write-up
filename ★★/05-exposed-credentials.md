@@ -29,7 +29,7 @@ testingUsername = "testing@juice-sh.op";
 testingPassword = "IamUsedForTesting";
 ```
 
-![Hardcoded testingUsername and testingPassword in main.js](../screenshots/18-exposed-credentials/testing-credentials.png)
+![Hardcoded testingUsername and testingPassword in main.js](../screenshots/05-exposed-credentials/testing-credentials.png)
 
 These are a real username and password left in the shipped code, meant for
 internal testing.

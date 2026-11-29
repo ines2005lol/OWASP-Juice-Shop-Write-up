@@ -28,14 +28,14 @@ On the **Photo Wall** there's a photo of a building captioned
 *"My old workplace... (© E=ma²)"*. The `E=ma²` signature is a play on
 **E = mc²** and points to **Emma**.
 
-![Photo Wall picture of a building captioned "My old workplace... (© E=ma²)"](../screenshots/24-visual-geo-stalking/photo-wall-old-workplace.png)
+![Photo Wall picture of a building captioned "My old workplace... (© E=ma²)"](../screenshots/10-visual-geo-stalking/photo-wall-old-workplace.png)
 
 ### Step 2: Confirm Emma's email
 
 I checked the **administration** page's Registered Users list and found Emma's
 account: **`emma@juice-sh.op`**.
 
-![Admin Registered Users list with emma@juice-sh.op](../screenshots/24-visual-geo-stalking/admin-users-emma.png)
+![Admin Registered Users list with emma@juice-sh.op](../screenshots/10-visual-geo-stalking/admin-users-emma.png)
 
 ### Step 3: Read the company name off the photo
 
@@ -44,7 +44,7 @@ caption says this building is her *old workplace*. So the answer is the name of
 the company in that building. Zooming into one of the windows, there's a logo on
 the glass that reads **ITSec**.
 
-![Zoom on a window showing the "ITSec" logo on the glass](../screenshots/24-visual-geo-stalking/window-itsec-logo.png)
+![Zoom on a window showing the "ITSec" logo on the glass](../screenshots/10-visual-geo-stalking/window-itsec-logo.png)
 
 ### Step 4: Reset Emma's password
 

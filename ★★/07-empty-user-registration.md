@@ -37,7 +37,7 @@ My first idea was to set the fields to empty strings:
 }
 ```
 
-![Request body with email, password and passwordRepeat set to empty strings](../screenshots/20-empty-user-registration/empty-strings-body.png)
+![Request body with email, password and passwordRepeat set to empty strings](../screenshots/07-empty-user-registration/empty-strings-body.png)
 
 The server rejected it with **400 Bad Request**:
 
@@ -45,7 +45,7 @@ The server rejected it with **400 Bad Request**:
 Invalid email/password cannot be empty
 ```
 
-![400 Bad Request response: Invalid email/password cannot be empty](../screenshots/20-empty-user-registration/400-cannot-be-empty.png)
+![400 Bad Request response: Invalid email/password cannot be empty](../screenshots/07-empty-user-registration/400-cannot-be-empty.png)
 
 So there *is* a check, but it only catches empty **strings** (`""`).
 
@@ -62,7 +62,7 @@ question and answer:
 }
 ```
 
-![Working request body with the email and password fields removed](../screenshots/20-empty-user-registration/working-body-fields-removed.png)
+![Working request body with the email and password fields removed](../screenshots/07-empty-user-registration/working-body-fields-removed.png)
 
 This time the server answered **201 Created** and made the account, with
 `email: null`:
@@ -74,7 +74,7 @@ This time the server answered **201 Created** and made the account, with
 }
 ```
 
-![201 Created response showing a new user with email null](../screenshots/20-empty-user-registration/201-created.png)
+![201 Created response showing a new user with email null](../screenshots/07-empty-user-registration/201-created.png)
 
 A user with no email and no password was registered, which solved the challenge.
 

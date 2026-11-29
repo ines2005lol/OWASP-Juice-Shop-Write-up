@@ -19,7 +19,7 @@ I opened the **administration** page (`/#/administration`) and looked at the
 **Registered Users** list. One of the accounts is
 **`mc.safesearch@juice-sh.op`**.
 
-![Registered Users list in the admin panel with mc.safesearch highlighted](../screenshots/22-login-mc-safesearch/admin-users-list.png)
+![Registered Users list in the admin panel with mc.safesearch highlighted](../screenshots/08-login-mc-safesearch/admin-users-list.png)
 
 So I had the email. Now I needed his *original* password, not a reset or a
 bypass.
@@ -31,7 +31,7 @@ searched for it on Google. The first result was a **YouTube music video** ("MC
 SafeSearch – Protect Ya' Passwordz", a rap about password hygiene). I watched it
 for clues.
 
-![YouTube video showing a reset-password screen](../screenshots/22-login-mc-safesearch/youtube-video.png)
+![YouTube video showing a reset-password screen](../screenshots/08-login-mc-safesearch/youtube-video.png)
 
 ### Step 3: First guess from the video (failed)
 
@@ -42,7 +42,7 @@ In the video, a reset-password screen shows **`N3wPassword`**, so I tried:
 
 That **didn't work** — it's just a decoy shown on screen.
 
-![Login attempt with N3wPassword, which failed](../screenshots/22-login-mc-safesearch/login-n3wpassword-failed.png)
+![Login attempt with N3wPassword, which failed](../screenshots/08-login-mc-safesearch/login-n3wpassword-failed.png)
 
 ### Step 4: The real clue — his pet's name
 
@@ -66,7 +66,7 @@ I tried the variations against the login. The one that worked was:
 
 The login succeeded, which solved the challenge.
 
-![Successful login with password Mr. N00dles](../screenshots/22-login-mc-safesearch/login-success-mr-noodles.png)
+![Successful login with password Mr. N00dles](../screenshots/08-login-mc-safesearch/login-success-mr-noodles.png)
 
 ## Why it works
 

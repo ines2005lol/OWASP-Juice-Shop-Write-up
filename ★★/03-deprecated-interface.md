@@ -68,7 +68,7 @@ uploader = new Tt.l0({
 });
 ```
 
-![uploader config in main.js listing XML and YAML MIME types](../screenshots/16-deprecated-interface/allowed-mimetypes.png)
+![uploader config in main.js listing XML and YAML MIME types](../screenshots/03-deprecated-interface/allowed-mimetypes.png)
 
 The interface visibly only expects a **PDF** (and a ZIP). But the
 `allowedMimeType` list still contains **XML** and **YAML** types. Those are the

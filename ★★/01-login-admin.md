@@ -30,7 +30,7 @@ is signed with the admin's email address, partly masked:
 
 > I love this shop! Best products in town! Highly recommended! (\*\*\*in@juice-sh.op)
 
-![Admin feedback on the About page revealing an @juice-sh.op email](../screenshots/14-login-admin/feedback-admin-email.png)
+![Admin feedback on the About page revealing an @juice-sh.op email](../screenshots/01-login-admin/feedback-admin-email.png)
 
 From the `***in@juice-sh.op` hint, the full address is **admin@juice-sh.op**.
 
@@ -44,7 +44,7 @@ error, which leaked the query it was building:
 SELECT * FROM Users WHERE email = 'test'' AND password = '...' AND deletedAt IS NULL
 ```
 
-![500 SQLITE_ERROR response leaking the SQL query](../screenshots/14-login-admin/sqli-error.png)
+![500 SQLITE_ERROR response leaking the SQL query](../screenshots/01-login-admin/sqli-error.png)
 
 The extra quote broke the query (`SQLITE_ERROR: unrecognized token`), which
 proves my input lands inside the SQL unescaped.
@@ -71,7 +71,7 @@ The server returned **200 OK** with an authentication **token** for
 `admin@juice-sh.op`, which logged me in as the administrator and solved the
 challenge.
 
-![200 OK login response with an admin authentication token](../screenshots/14-login-admin/login-success.png)
+![200 OK login response with an admin authentication token](../screenshots/01-login-admin/login-success.png)
 
 ## Why it works
 

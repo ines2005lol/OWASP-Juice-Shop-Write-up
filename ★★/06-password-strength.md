@@ -38,7 +38,7 @@ I sent the request to **Intruder** and marked the **password** value as the
 single injection point (`§...§`), using a **Sniper** attack. Then I loaded a
 wordlist of common passwords as the payload set.
 
-![Burp Intruder with the password field marked as the payload position](../screenshots/19-password-strength/intruder-setup.png)
+![Burp Intruder with the password field marked as the payload position](../screenshots/06-password-strength/intruder-setup.png)
 
 ### Step 3: Run the attack and read the results
 
@@ -49,7 +49,7 @@ Most came back with the failure status; one stood out with **200 OK**:
 Request 10   Payload: admin123   Status: 200
 ```
 
-![Intruder results showing payload admin123 returned 200](../screenshots/19-password-strength/admin123-hit.png)
+![Intruder results showing payload admin123 returned 200](../screenshots/06-password-strength/admin123-hit.png)
 
 So the admin password is **`admin123`**. I logged in with
 `admin@juice-sh.op` / `admin123`, which solved the challenge.

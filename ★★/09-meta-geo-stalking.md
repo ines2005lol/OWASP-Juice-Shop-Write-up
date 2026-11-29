@@ -27,14 +27,14 @@ hiking photo he posted is enough to answer it.
 On the **Photo Wall** there's a hiking photo captioned *"I love going hiking
 here... (© j0hNny)"*. The `j0hNny` tag points to **John**.
 
-![Photo Wall hiking picture captioned by j0hNny](../screenshots/23-meta-geo-stalking/photo-wall-hiking.png)
+![Photo Wall hiking picture captioned by j0hNny](../screenshots/09-meta-geo-stalking/photo-wall-hiking.png)
 
 ### Step 2: Confirm John's email
 
 I checked the **administration** page's Registered Users list and found John's
 account: **`john@juice-sh.op`**.
 
-![Admin Registered Users list with john@juice-sh.op](../screenshots/23-meta-geo-stalking/admin-users-john.png)
+![Admin Registered Users list with john@juice-sh.op](../screenshots/09-meta-geo-stalking/admin-users-john.png)
 
 ### Step 3: Read the photo's GPS metadata
 
@@ -46,14 +46,14 @@ GPS latitude:  36 deg 57' 31.38" N
 GPS longitude: 84 deg 20' 53.58" W
 ```
 
-![EXIF GPS latitude/longitude of the hiking photo](../screenshots/23-meta-geo-stalking/exif-gps-metadata.png)
+![EXIF GPS latitude/longitude of the hiking photo](../screenshots/09-meta-geo-stalking/exif-gps-metadata.png)
 
 ### Step 4: Turn the coordinates into a place name
 
 I pasted the coordinates into Google. They resolve to the **Daniel Boone
 National Forest** in Kentucky, USA.
 
-![Google resolving the coordinates to Daniel Boone National Forest](../screenshots/23-meta-geo-stalking/google-coordinates.png)
+![Google resolving the coordinates to Daniel Boone National Forest](../screenshots/09-meta-geo-stalking/google-coordinates.png)
 
 ### Step 5: Reset John's password
 

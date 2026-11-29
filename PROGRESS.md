@@ -17,18 +17,18 @@ Challenges I've solved, with a link to each writeup.
 | 11 | Outdated Allowlist | ⭐ | Unvalidated Redirects | 2026-11-25 | [link](★/11-outdated-allowlist.md) |
 | 12 | Repetitive Registration | ⭐ | Improper Input Validation | 2026-11-26 | [link](★/12-repetitive-registration.md) |
 | 13 | Zero Stars | ⭐ | Improper Input Validation | 2026-11-26 | [link](★/13-zero-stars.md) |
-| 14 | Login Admin | ⭐⭐ | Injection | 2026-11-28 | [link](★★/14-login-admin.md) |
-| 15 | Admin Section | ⭐⭐ | Broken Access Control | 2026-11-28 | [link](★★/15-admin-section.md) |
-| 16 | Deprecated Interface | ⭐⭐ | Security Misconfiguration | 2026-11-28 | [link](★★/16-deprecated-interface.md) |
-| 17 | View Basket | ⭐⭐ | Broken Access Control | 2026-11-28 | [link](★★/17-view-basket.md) |
-| 18 | Exposed Credentials | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/18-exposed-credentials.md) |
-| 19 | Password Strength | ⭐⭐ | Broken Authentication | 2026-11-29 | [link](★★/19-password-strength.md) |
-| 20 | Empty User Registration | ⭐⭐ | Improper Input Validation | 2026-11-29 | [link](★★/20-empty-user-registration.md) |
-| 21 | Five-Star Feedback | ⭐ | Broken Access Control | 2026-11-29 | [link](★/21-five-star-feedback.md) |
-| 22 | Login MC SafeSearch | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/22-login-mc-safesearch.md) |
-| 23 | Meta Geo Stalking | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/23-meta-geo-stalking.md) |
-| 24 | Visual Geo Stalking | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/24-visual-geo-stalking.md) |
-| 25 | Weird Crypto | ⭐⭐ | Cryptographic Issues | 2026-11-29 | [link](★★/25-weird-crypto.md) |
+| 14 | Login Admin | ⭐⭐ | Injection | 2026-11-28 | [link](★★/01-login-admin.md) |
+| 15 | Admin Section | ⭐⭐ | Broken Access Control | 2026-11-28 | [link](★★/02-admin-section.md) |
+| 16 | Deprecated Interface | ⭐⭐ | Security Misconfiguration | 2026-11-28 | [link](★★/03-deprecated-interface.md) |
+| 17 | View Basket | ⭐⭐ | Broken Access Control | 2026-11-28 | [link](★★/04-view-basket.md) |
+| 18 | Exposed Credentials | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/05-exposed-credentials.md) |
+| 19 | Password Strength | ⭐⭐ | Broken Authentication | 2026-11-29 | [link](★★/06-password-strength.md) |
+| 20 | Empty User Registration | ⭐⭐ | Improper Input Validation | 2026-11-29 | [link](★★/07-empty-user-registration.md) |
+| 21 | Five-Star Feedback | ⭐ | Broken Access Control | 2026-11-29 | [link](★/14-five-star-feedback.md) |
+| 22 | Login MC SafeSearch | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/08-login-mc-safesearch.md) |
+| 23 | Meta Geo Stalking | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/09-meta-geo-stalking.md) |
+| 24 | Visual Geo Stalking | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/10-visual-geo-stalking.md) |
+| 25 | Weird Crypto | ⭐⭐ | Cryptographic Issues | 2026-11-29 | [link](★★/11-weird-crypto.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](★/01-score-board.md) |

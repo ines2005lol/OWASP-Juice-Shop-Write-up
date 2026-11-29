@@ -32,7 +32,7 @@ pointed at an administration page:
 }, {
 ```
 
-![administration route defined in main.js with a canActivate guard](../screenshots/15-admin-section/administration-route.png)
+![administration route defined in main.js with a canActivate guard](../screenshots/02-admin-section/administration-route.png)
 
 So the admin page lives at the path **`administration`**. The `canActivate: [ae]`
 is a route **guard** that is supposed to check your permissions before letting

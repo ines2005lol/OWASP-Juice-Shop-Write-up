@@ -30,7 +30,7 @@ GET http://localhost:3001/rest/basket/6
 
 So my basket was number **6**.
 
-![Burp Intercept showing GET /rest/basket/6](../screenshots/17-view-basket/intercept-basket.png)
+![Burp Intercept showing GET /rest/basket/6](../screenshots/04-view-basket/intercept-basket.png)
 
 ### Step 2: Change the basket ID
 
@@ -43,7 +43,7 @@ GET http://localhost:3001/rest/basket/1
 The server replied **200 OK** with the full contents of basket **1**, which
 isn't mine. That solved the challenge.
 
-![200 OK response returning basket 1's products](../screenshots/17-view-basket/basket-response.png)
+![200 OK response returning basket 1's products](../screenshots/04-view-basket/basket-response.png)
 
 ## Why it works
 
