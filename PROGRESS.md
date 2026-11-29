@@ -27,6 +27,7 @@ Challenges I've solved, with a link to each writeup.
 | 21 | Five-Star Feedback | ⭐ | Broken Access Control | 2026-11-29 | [link](★/21-five-star-feedback.md) |
 | 22 | Login MC SafeSearch | ⭐⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★★/22-login-mc-safesearch.md) |
 | 23 | Meta Geo Stalking | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/23-meta-geo-stalking.md) |
+| 24 | Geo Stalking | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/24-geo-stalking.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](★/01-score-board.md) |
