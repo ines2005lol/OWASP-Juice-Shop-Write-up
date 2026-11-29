@@ -1,6 +1,6 @@
 # Login MC SafeSearch
 
-- **Difficulty:** ⭐⭐⭐
+- **Difficulty:** ⭐⭐
 - **Category:** Sensitive Data Exposure
 - **Date solved:** 2026-11-29
 
