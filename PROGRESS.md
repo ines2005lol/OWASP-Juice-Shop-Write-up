@@ -35,6 +35,7 @@ Challenges I've solved, with a link to each writeup.
 | 29 | Admin Registration | ⭐⭐⭐ | Improper Input Validation | 2026-12-02 | [link](★★★/04-admin-registration.md) |
 | 30 | Bjoern's Favorite Pet | ⭐⭐⭐⭐ | Broken Authentication | 2026-12-02 | [link](★★★★/01-bjoerns-favorite-pet.md) |
 | 31 | Database Schema | ⭐⭐⭐ | Injection | 2026-12-02 | [link](★★★/05-database-schema.md) |
+| 32 | Forged Review | ⭐⭐⭐ | Broken Access Control | 2026-12-02 | [link](★★★/06-forged-review.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](★/01-score-board.md) |
