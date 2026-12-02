@@ -47,7 +47,8 @@ See [SETUP.md](SETUP.md) for how to run Juice Shop locally.
 ├── screenshots/     # Screenshots used in the writeups
 ├── ★/              # ⭐ challenge writeups
 ├── ★★/             # ⭐⭐ challenge writeups
-└── ★★★/            # ⭐⭐⭐ challenge writeups
+├── ★★★/            # ⭐⭐⭐ challenge writeups
+└── ★★★★/           # ⭐⭐⭐⭐ challenge writeups
 ```
 
 ## Progress

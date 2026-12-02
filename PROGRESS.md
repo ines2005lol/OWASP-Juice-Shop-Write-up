@@ -33,6 +33,7 @@ Challenges I've solved, with a link to each writeup.
 | 27 | Login Jim | ⭐⭐⭐ | Injection | 2026-12-02 | [link](★★★/02-login-jim.md) |
 | 28 | Login Bender | ⭐⭐⭐ | Injection | 2026-12-02 | [link](★★★/03-login-bender.md) |
 | 29 | Admin Registration | ⭐⭐⭐ | Improper Input Validation | 2026-12-02 | [link](★★★/04-admin-registration.md) |
+| 30 | Bjoern's Favorite Pet | ⭐⭐⭐⭐ | Broken Authentication | 2026-12-02 | [link](★★★★/01-bjoerns-favorite-pet.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](★/01-score-board.md) |
