@@ -29,6 +29,7 @@ Challenges I've solved, with a link to each writeup.
 | 23 | Meta Geo Stalking | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/09-meta-geo-stalking.md) |
 | 24 | Visual Geo Stalking | ⭐⭐ | Sensitive Data Exposure | 2026-11-29 | [link](★★/10-visual-geo-stalking.md) |
 | 25 | Weird Crypto | ⭐⭐ | Cryptographic Issues | 2026-11-29 | [link](★★/11-weird-crypto.md) |
+| 26 | Forged Feedback | ⭐⭐⭐ | Broken Access Control | 2026-12-02 | [link](★★★/01-forged-feedback.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](★/01-score-board.md) |
