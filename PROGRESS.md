@@ -31,6 +31,7 @@ Challenges I've solved, with a link to each writeup.
 | 25 | Weird Crypto | ⭐⭐ | Cryptographic Issues | 2026-11-29 | [link](★★/11-weird-crypto.md) |
 | 26 | Forged Feedback | ⭐⭐⭐ | Broken Access Control | 2026-12-02 | [link](★★★/01-forged-feedback.md) |
 | 27 | Login Jim | ⭐⭐⭐ | Injection | 2026-12-02 | [link](★★★/02-login-jim.md) |
+| 28 | Login Bender | ⭐⭐⭐ | Injection | 2026-12-02 | [link](★★★/03-login-bender.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](★/01-score-board.md) |
