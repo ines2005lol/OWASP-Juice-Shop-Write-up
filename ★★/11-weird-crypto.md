@@ -62,6 +62,55 @@ a comment naming the misused crypto (e.g. pointing out the Base64-as-password
 trick and the use of **MD5 / hashids / z85** where real cryptography is needed).
 Submitting feedback that names one of these solved the challenge.
 
+## Seeing the MD5 weakness for myself
+
+Before reporting, I confirmed one of the weak-crypto claims hands-on, so I knew
+I wasn't just guessing. The clearest one to prove is the **MD5 password
+hashing**.
+
+### Step A: Grab the login token and decode it
+
+After logging in, the app stores a **JWT** (JSON Web Token) as the `token`
+cookie. A JWT is just three Base64 parts joined by dots, so anyone can read it —
+it's signed, not encrypted. I copied the token value:
+
+![Raw JWT token from the cookie](../screenshots/11-weird-crypto/jwt-cookie.png)
+
+I pasted it into [jwt.io](https://www.jwt.io/), which decodes the payload. The
+user object includes the account's stored **password hash**:
+
+```
+"email": "admin@juice-sh.op",
+"password": "0192023a7bbd73250516f069df18b500",
+"role": "admin"
+```
+
+![jwt.io showing the decoded payload with the admin password hash](../screenshots/11-weird-crypto/jwt-decoded.png)
+
+### Step B: Identify and crack the hash
+
+That `password` value is a 32-character hex string, the classic shape of an
+**MD5** hash. I ran it through
+[hashes.com's hash identifier](https://hashes.com/en/tools/hash_identifier),
+which confirmed the algorithm **and** cracked it instantly, because MD5 is so
+fast and so many rainbow tables exist:
+
+```
+0192023a7bbd73250516f069df18b500 - admin123 - Possible algorithms: MD5
+```
+
+![hashes.com identifying the hash as MD5 of "admin123"](../screenshots/11-weird-crypto/hash-md5.png)
+
+So the shop stores passwords as plain **unsalted MD5**, and the admin password
+is `admin123`. That's exactly the "algorithm it should not use the way it does".
+
+### Step C: Report it
+
+I opened `/#/contact` and submitted feedback naming **MD5** as the crypto the
+shop shouldn't be using:
+
+![Contact form reporting MD5](../screenshots/11-weird-crypto/contact-report.png)
+
 ## Why it works
 
 The detection is loose on purpose: the shop just wants you to demonstrate you can
