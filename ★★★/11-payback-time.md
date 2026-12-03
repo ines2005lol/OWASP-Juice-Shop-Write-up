@@ -74,6 +74,36 @@ The UI hides this because its own quantity controls only go up from 1 — but th
 isn't the security boundary. The `PUT /api/BasketItems/:id` endpoint is, and it
 doesn't enforce the rule.
 
+## Another way to solve it (negative *price* via the accounting page)
+
+The route above tampers with the **quantity**. There's a second way that attacks
+the **price** instead — by first becoming a user who's allowed to edit prices.
+
+1. **Find the hidden accounting page.** Reading the client-side bundle
+   (`main.js`) reveals an `/#/accounting` route. Visiting it as a normal user just
+   gives an authorization error — it's meant for staff only.
+2. **Find an account that can reach it.** The accountant's email,
+   `accountant@juice-sh.op`, turns up in the product comments. That's the account
+   with pricing permissions.
+3. **Log in as the accountant with SQL injection.** Reusing the login-injection
+   trick, but targeting that specific account. The neat detail here is using
+   **`AND`** instead of `OR` so the injection pins the login to the accountant's
+   row specifically, e.g. a payload shaped like
+   `' AND email='accountant@juice-sh.op'--`.
+4. **Edit the price (negative) via the API.** On the accounting page you *can* edit
+   prices, but typing a negative value gets clamped to zero in the UI. So intercept
+   the price-update request in Burp and set the **price** to a negative number —
+   the server accepts it.
+5. **Buy the negative-priced product.** Purchasing it then credits the account
+   instead of charging it — same "payback" result, reached through a price flip
+   rather than a quantity flip.
+
+Same underlying lesson: the server trusts a client-supplied money value (here the
+price) that it should have validated. This route just adds a **broken access
+control** step (SQLi into a privileged account) on top of the **improper input
+validation**. *(I solved the challenge with the negative-quantity method above;
+this is the alternative path for completeness.)*
+
 ## What I learned
 
 - **Client-side limits aren't validation.** The quantity stepper never offers a
