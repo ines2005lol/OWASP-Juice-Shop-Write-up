@@ -42,6 +42,7 @@ Challenges I've solved, with a link to each writeup.
 | 36 | Manipulate Basket | ⭐⭐⭐ | Broken Access Control | 2026-12-03 | [link](★★★/10-manipulate-basket.md) |
 | 37 | Payback Time | ⭐⭐⭐ | Improper Input Validation | 2026-12-03 | [link](★★★/11-payback-time.md) |
 | 38 | Privacy Policy Inspection | ⭐⭐⭐ | Security through Obscurity | 2026-12-03 | [link](★★★/12-privacy-policy-inspection.md) |
+| 39 | Upload Type | ⭐⭐⭐ | Improper Input Validation | 2026-12-04 | [link](★★★/13-upload-type.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](★/01-score-board.md) |

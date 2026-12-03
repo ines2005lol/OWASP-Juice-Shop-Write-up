@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juice Shop — Solve Alarm</title>
+<style>
+  :root { --bg:#1b1b2b; --card:#262640; --accent:#8bc34a; --text:#e7e7f0; --muted:#9a9ab0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text);
+         min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .wrap { width:100%; max-width:560px; }
+  .card { background:var(--card); border-radius:14px; padding:22px 24px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:18px; }
+  .count { font-size:44px; font-weight:700; letter-spacing:.5px; }
+  .count small { font-size:18px; color:var(--muted); font-weight:500; }
+  .status { font-size:13px; margin:10px 0 18px; color:var(--muted); }
+  .status.ok b { color:var(--accent); }
+  .status.err b { color:#ff6b6b; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  button { cursor:pointer; border:0; border-radius:9px; padding:11px 16px; font-size:14px; font-weight:600; color:#10101a;
+           background:var(--accent); transition:transform .05s ease, filter .15s ease; }
+  button.secondary { background:#3a3a5c; color:var(--text); }
+  button:hover { filter:brightness(1.08); }
+  button:active { transform:translateY(1px); }
+  button:disabled { opacity:.5; cursor:default; }
+  .log { margin-top:20px; border-top:1px solid #35354f; padding-top:14px; max-height:260px; overflow:auto; }
+  .log h2 { font-size:13px; color:var(--muted); margin:0 0 10px; text-transform:uppercase; letter-spacing:.6px; }
+  .entry { display:flex; justify-content:space-between; gap:12px; padding:8px 10px; border-radius:8px;
+           background:#20203550; margin-bottom:6px; font-size:14px; animation:pop .4s ease; }
+  .entry .name { font-weight:600; }
+  .entry .meta { color:var(--muted); font-size:12px; white-space:nowrap; }
+  .stars { color:#ffd24a; letter-spacing:1px; }
+  .empty { color:var(--muted); font-size:13px; }
+  .flash { animation:flash .6s ease; }
+  @keyframes pop { from{transform:scale(.96);opacity:0;} to{transform:scale(1);opacity:1;} }
+  @keyframes flash { 0%{box-shadow:0 0 0 0 rgba(139,195,74,.6);} 100%{box-shadow:0 0 0 24px rgba(139,195,74,0);} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="card">
+    <h1>🧃 Juice Shop — Solve Alarm</h1>
+    <div class="sub">Plays a sound whenever a challenge flips to <b>solved</b>.</div>
+
+    <div class="count"><span id="solved">–</span><small> / <span id="total">–</span> solved</small></div>
+    <div class="status" id="status">Press <b>Start</b> to begin watching.</div>
+
+    <div class="row">
+      <button id="startBtn">▶ Start watching</button>
+      <button id="testBtn" class="secondary">🔊 Test sound</button>
+      <button id="stopBtn" class="secondary" disabled>⏸ Stop</button>
+    </div>
+
+    <div class="log">
+      <h2>Solved this session</h2>
+      <div id="entries"><div class="empty">Nothing yet — go solve something.</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---- config ----
+  const API = "http://localhost:3001/api/Challenges/";
+  const POLL_MS = 1000;
+
+  // ---- state ----
+  let known = new Set();       // challenge keys already solved (baseline + new)
+  let baselineReady = false;   // don't alert for challenges already solved at startup
+  let timer = null;
+  let audioCtx = null;
+
+  const $ = id => document.getElementById(id);
+
+  function setStatus(msg, cls) {
+    const el = $("status"); el.innerHTML = msg; el.className = "status " + (cls||"");
+  }
+
+  // ---- sound: a short major-chord arpeggio via WebAudio (no asset needed) ----
+  function playChime() {
+    const now = audioCtx.currentTime;
+    const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+    notes.forEach((f, i) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "triangle";
+      o.frequency.value = f;
+      const t = now + i * 0.09;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(t); o.stop(t + 0.5);
+    });
+  }
+
+  function chime() {
+    // The scoreboard sits in a background tab while you hack in another one, and
+    // Chrome suspends the AudioContext there — so without this resume() the chime
+    // was silent on a real solve (only the foreground "Test sound" click worked).
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume().then(playChime).catch(() => {});
+    } else {
+      playChime();
+    }
+  }
+
+  function stars(n) { return "★".repeat(n); }
+
+  function announce(ch) {
+    chime();
+    const card = $("card");
+    card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+
+    const entries = $("entries");
+    if (entries.querySelector(".empty")) entries.innerHTML = "";
+    const div = document.createElement("div");
+    div.className = "entry";
+    const time = new Date().toLocaleTimeString();
+    div.innerHTML = `<span class="name">${ch.name}</span>
+      <span class="meta"><span class="stars">${stars(ch.difficulty)}</span> · ${ch.category||""} · ${time}</span>`;
+    entries.prepend(div);
+
+    if ("Notification" in window && Notification.permission === "granted") {
+      new Notification("✅ Solved: " + ch.name, { body: stars(ch.difficulty) + "  " + (ch.category||"") });
+    }
+  }
+
+  async function poll() {
+    try {
+      const res = await fetch(API, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const json = await res.json();
+      const data = json.data || [];
+      const solvedList = data.filter(c => c.solved);
+
+      $("solved").textContent = solvedList.length;
+      $("total").textContent = data.length;
+
+      if (!baselineReady) {
+        solvedList.forEach(c => known.add(c.key));
+        baselineReady = true;
+        setStatus(`Watching… baseline is <b>${solvedList.length}</b> already solved. Go hack.`, "ok");
+        return;
+      }
+
+      solvedList.forEach(c => {
+        if (!known.has(c.key)) { known.add(c.key); announce(c); }
+      });
+      setStatus(`Watching <b>localhost:3001</b> · last check ${new Date().toLocaleTimeString()}`, "ok");
+    } catch (e) {
+      setStatus(`Can't reach the API (<b>${e.message}</b>). Is Juice Shop running on :3001?`, "err");
+    }
+  }
+
+  function start() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+    baselineReady = false; known = new Set();
+    poll();
+    timer = setInterval(poll, POLL_MS);
+    $("startBtn").disabled = true; $("stopBtn").disabled = false;
+  }
+
+  function stop() {
+    if (timer) clearInterval(timer); timer = null;
+    setStatus("Stopped. Press Start to resume.", "");
+    $("startBtn").disabled = false; $("stopBtn").disabled = true;
+  }
+
+  $("startBtn").onclick = start;
+  $("stopBtn").onclick = stop;
+  $("testBtn").onclick = () => {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    chime();
+  };
+</script>
+</body>
+</html>
