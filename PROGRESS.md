@@ -39,6 +39,7 @@ Challenges I've solved, with a link to each writeup.
 | 33 | GDPR Data Erasure | ⭐⭐⭐ | Broken Authentication | 2026-12-02 | [link](★★★/07-gdpr-data-erasure.md) |
 | 34 | CAPTCHA Bypass | ⭐⭐⭐ | Broken Anti Automation | 2026-12-03 | [link](★★★/08-captcha-bypass.md) |
 | 35 | CSRF | ⭐⭐⭐ | Broken Access Control | 2026-12-03 | [link](★★★/09-csrf.md) |
+| 36 | Manipulate Basket | ⭐⭐⭐ | Broken Access Control | 2026-12-03 | [link](★★★/10-manipulate-basket.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](★/01-score-board.md) |
