@@ -37,6 +37,7 @@ Challenges I've solved, with a link to each writeup.
 | 31 | Database Schema | ⭐⭐⭐ | Injection | 2026-12-02 | [link](★★★/05-database-schema.md) |
 | 32 | Forged Review | ⭐⭐⭐ | Broken Access Control | 2026-12-02 | [link](★★★/06-forged-review.md) |
 | 33 | GDPR Data Erasure | ⭐⭐⭐ | Broken Authentication | 2026-12-02 | [link](★★★/07-gdpr-data-erasure.md) |
+| 34 | CAPTCHA Bypass | ⭐⭐⭐ | Broken Anti Automation | 2026-12-03 | [link](★★★/08-captcha-bypass.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](★/01-score-board.md) |
