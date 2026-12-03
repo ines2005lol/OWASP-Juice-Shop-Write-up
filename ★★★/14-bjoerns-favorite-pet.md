@@ -1,6 +1,6 @@
 # Bjoern's Favorite Pet
 
-- **Difficulty:** ⭐⭐⭐⭐
+- **Difficulty:** ⭐⭐⭐
 - **Category:** Broken Authentication
 - **Date solved:** 2026-12-02
 
@@ -29,7 +29,7 @@ favorite pet.
 I searched his name and found his **GitHub profile**, which links out to all of
 his social accounts (Facebook, Instagram, LinkedIn, Twitter, etc.):
 
-![Björn Kimminich's profile page linking to all his social accounts](../screenshots/01-bjoerns-favorite-pet/profile-links.png)
+![Björn Kimminich's profile page linking to all his social accounts](../screenshots/14-bjoerns-favorite-pet/profile-links.png)
 
 ### Step 2: Work through the accounts
 
@@ -44,7 +44,7 @@ On one of his Instagram posts (a cat photo), the **comments** give the pet's
 name. Someone wrote *"she looks like a Zaya to me"*, and the thread treats
 **Zaya** as the cat's name:
 
-![Instagram comments naming the cat "Zaya"](../screenshots/01-bjoerns-favorite-pet/instagram-zaya-comment.webp)
+![Instagram comments naming the cat "Zaya"](../screenshots/14-bjoerns-favorite-pet/instagram-zaya-comment.webp)
 
 So the answer to the security question is **Zaya**.
 

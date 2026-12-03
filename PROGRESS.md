@@ -33,7 +33,7 @@ Challenges I've solved, with a link to each writeup.
 | 27 | Login Jim | ⭐⭐⭐ | Injection | 2026-12-02 | [link](★★★/02-login-jim.md) |
 | 28 | Login Bender | ⭐⭐⭐ | Injection | 2026-12-02 | [link](★★★/03-login-bender.md) |
 | 29 | Admin Registration | ⭐⭐⭐ | Improper Input Validation | 2026-12-02 | [link](★★★/04-admin-registration.md) |
-| 30 | Bjoern's Favorite Pet | ⭐⭐⭐⭐ | Broken Authentication | 2026-12-02 | [link](★★★★/01-bjoerns-favorite-pet.md) |
+| 30 | Bjoern's Favorite Pet | ⭐⭐⭐ | Broken Authentication | 2026-12-02 | [link](★★★/14-bjoerns-favorite-pet.md) |
 | 31 | Database Schema | ⭐⭐⭐ | Injection | 2026-12-02 | [link](★★★/05-database-schema.md) |
 | 32 | Forged Review | ⭐⭐⭐ | Broken Access Control | 2026-12-02 | [link](★★★/06-forged-review.md) |
 | 33 | GDPR Data Erasure | ⭐⭐⭐ | Broken Authentication | 2026-12-02 | [link](★★★/07-gdpr-data-erasure.md) |
