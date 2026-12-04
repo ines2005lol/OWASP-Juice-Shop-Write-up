@@ -42,6 +42,7 @@ See [SETUP.md](SETUP.md) for how to run Juice Shop locally.
 ├── SETUP.md         # How to install and run Juice Shop
 ├── PROGRESS.md      # Checklist of challenges solved
 ├── REVISIT.md       # Challenges I want to redo on my own
+├── LESSONS.md       # General lessons & conventions I picked up
 ├── TOOLS.md         # Tools & websites I used, with descriptions
 ├── _TEMPLATE.md     # Template to copy for each new writeup
 ├── screenshots/     # Screenshots used in the writeups
@@ -53,7 +54,8 @@ See [SETUP.md](SETUP.md) for how to run Juice Shop locally.
 ## Progress
 
 Tracked in [PROGRESS.md](PROGRESS.md). Challenges I want to go back to are
-listed in [REVISIT.md](REVISIT.md). The tools and sites I use are in
+listed in [REVISIT.md](REVISIT.md). General lessons and conventions I picked up
+are in [LESSONS.md](LESSONS.md). The tools and sites I use are in
 [TOOLS.md](TOOLS.md).
 
 ## Disclaimer

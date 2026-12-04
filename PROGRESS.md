@@ -44,6 +44,7 @@ Challenges I've solved, with a link to each writeup.
 | 38 | Privacy Policy Inspection | ⭐⭐⭐ | Security through Obscurity | 2026-12-03 | [link](★★★/12-privacy-policy-inspection.md) |
 | 39 | Upload Type | ⭐⭐⭐ | Improper Input Validation | 2026-12-04 | [link](★★★/13-upload-type.md) |
 | 40 | Upload Size | ⭐⭐⭐ | Improper Input Validation | 2026-12-04 | [link](★★★/15-upload-size.md) |
+| 41 | Security Advisory | ⭐⭐⭐ | Miscellaneous | 2026-12-04 | [link](★★★/16-security-advisory.md) |
 
 <!-- Example row:
 | 1 | Score Board | ⭐ | Miscellaneous | 2026-11-26 | [link](★/01-score-board.md) |
