@@ -70,6 +70,7 @@
   let baselineReady = false;   // don't alert for challenges already solved at startup
   let timer = null;
   let audioCtx = null;
+  let keepAlive = null;        // silent source that keeps the AudioContext from being suspended
 
   const $ = id => document.getElementById(id);
 
@@ -95,11 +96,33 @@
     });
   }
 
-  function chime() {
-    // The scoreboard sits in a background tab while you hack in another one, and
-    // Chrome suspends the AudioContext there — so without this resume() the chime
-    // was silent on a real solve (only the foreground "Test sound" click worked).
+  // Create the AudioContext (once) and make sure it's running. Must be kicked off
+  // from a user gesture the first time (the Start / Test buttons).
+  function ensureAudio() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+
+  // A silent, never-ending source keeps the context in the "running" state. Without
+  // it, Chrome suspends the AudioContext while the scoreboard is a background tab,
+  // and the chime on a real solve is silent (only the foreground Test button works).
+  function startKeepAlive() {
+    if (!audioCtx || keepAlive) return;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    g.gain.value = 0;                 // inaudible
+    o.connect(g).connect(audioCtx.destination);
+    o.start();
+    keepAlive = o;
+  }
+
+  function stopKeepAlive() {
+    if (keepAlive) { try { keepAlive.stop(); } catch (e) {} keepAlive = null; }
+  }
+
+  function chime() {
+    ensureAudio();
     if (audioCtx.state === "suspended") {
       audioCtx.resume().then(playChime).catch(() => {});
     } else {
@@ -156,8 +179,8 @@
   }
 
   function start() {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
+    ensureAudio();
+    startKeepAlive();            // keep audio alive so background-tab solves still chime
     if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
     baselineReady = false; known = new Set();
     poll();
@@ -167,17 +190,19 @@
 
   function stop() {
     if (timer) clearInterval(timer); timer = null;
+    stopKeepAlive();
     setStatus("Stopped. Press Start to resume.", "");
     $("startBtn").disabled = false; $("stopBtn").disabled = true;
   }
 
+  // If the browser suspended the context while the tab was hidden, bring it back.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  });
+
   $("startBtn").onclick = start;
   $("stopBtn").onclick = stop;
-  $("testBtn").onclick = () => {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    chime();
-  };
+  $("testBtn").onclick = () => { ensureAudio(); chime(); };
 </script>
 </body>
 </html>
